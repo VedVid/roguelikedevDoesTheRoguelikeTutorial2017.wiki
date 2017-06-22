@@ -6,7 +6,7 @@
 
 `second draft`
 
-The first one is [Go programming language](https://golang.org/). I will use 1.8.3 version. Developers promises that there were no compatibility breaking changes during Go 1 development, but they removed one package from standard library recently, so... Be careful. Go is available for Windows, Linux, OSX and FreeBSD.  
+The first one is [Go programming language](https://golang.org/). I will use 1.8.3 version. Developers promises that they won't introduce compatibility breaking changes during Go 1 development, but they removed one package from standard library recently, so... Be careful. Go is available for Windows, Linux, OSX and FreeBSD.  
 You need to have set some environmental variables: GOROOT and GOPATH (your workspace). If you need help, google is full of materials.
 
 The second is modern C compiler. It's necessary because BearLibTerminal use CGO (method of calling C code into Go). For Windows, there is variety of compilers with own quirks. TDM-GCC is safe bet. If you are on Linux, probably you have modern GCC already installed.
