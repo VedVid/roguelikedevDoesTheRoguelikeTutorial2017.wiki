@@ -1,0 +1,1 @@
+Thanks to @Lokathor for help with English language.
