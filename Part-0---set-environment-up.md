@@ -2,7 +2,7 @@
 
 ### You need some components to start. 
 
-The first one is the [Go programming language](https://golang.org/). I will use version 1.8.3, and the developers promise that they won't introduce compatibility breaking changes during Go 1 development, but they removed one package from the standard library recently, so if you use a later version just be careful. Go is available for Windows, Linux, OSX and FreeBSD. You need to have set some environmental variables: GOROOT (your main Go directory, usually set during installation process) and GOPATH (your workspace, you will need to set it manually). More detailed guide is provided by [official Go website](https://golang.org/doc/install#install).
+The first one is the [Go programming language](https://golang.org/). I will use version 1.8.3. The developers promise that they won't introduce compatibility breaking changes during Go 1 development, but they removed one package from the standard library recently, so if you use a later version just be careful. Go is available for Windows, Linux, OSX and FreeBSD. You need to have set some environmental variables: GOROOT (your main Go directory, usually set during installation process) and GOPATH (your workspace, you will need to set it manually). More detailed guide is provided on [official Go website](https://golang.org/doc/install#install).
 
 The second is a modern C compiler. It's necessary because BearLibTerminal use CGO (a method of calling C code from Go). For Windows, there is a variety of compilers with their own quirks. [TDM-GCC](http://tdm-gcc.tdragon.net/download) is a safe bet. If you are on Linux, you probably have a modern GCC already installed.
 
