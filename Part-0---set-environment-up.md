@@ -110,7 +110,7 @@ func loopOver() {
 }
 ```
 
-It begins by printing the text "Hello, r/roguelikedev!", then starts a potentially infinite loop. BearLibTerminal doesn't refresh its own console automatically, you need to call Refresh() every time when you want to do it. Next, we are checking for events. TK_CLOSE means triggering 'X' on the window bar. In that case, the loop breaks, and the `blt.Close` from `main` executes, closing the console.
+It begins by printing the text "Hello, r/roguelikedev!", then starts a potentially infinite loop. BearLibTerminal doesn't refresh its own console automatically, you need to call Refresh() every time when you want to do it. Next, we are checking for events. `:=` is short notation for declaring new variable. TK_CLOSE means triggering 'X' on the window bar. In that case, the loop breaks, and the `blt.Close` from `main` executes, closing the console.
 
 #### Finishing Up
 
