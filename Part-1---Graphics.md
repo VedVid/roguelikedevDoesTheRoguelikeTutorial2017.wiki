@@ -59,6 +59,7 @@ Put `printPlayer` into main loop:
     func loopOver() {
         /*Function loopOver is main loop of the game*/
         for {
+            printPlayer() 
             blt.Refresh()  
             key := blt.Read()  
             if key == blt.TK_Close || key == blt.TK_ESCAPE {  
@@ -70,7 +71,7 @@ Put `printPlayer` into main loop:
         }  
     }
 
-`loopOver` reads input, checks for closing application (Escape key, and closing button in window's bar), then, if possible, passes key to handleKeys function and prints player on its new position.
+`loopOver` reads input, checks for closing application (Escape key, and closing button in window's bar), then, if possible, passes key to handleKeys function and prints player on its new position. We also put printPlayer before first Refresh. Without that call, player wouldn't drawn before first move.
 
 Complete python tutorial adds code for switching fullscreen, but it's supported by BearLibTerminal natively. 
 
