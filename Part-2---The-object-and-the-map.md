@@ -84,8 +84,6 @@ Flow of this program is simple. BearLib console refreshes self at start of every
 
 At the end, add `player.draw()` on the end of init file.
 
-[Code for part 2 - generalizing](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/tree/week_2_-_part_2_-_the_object_and_the_map_-_generalizing)
-
 ### New things  
 `first draft`  
 
@@ -94,6 +92,8 @@ In Go, arguments are passing by value, ie value is copied into function and *bas
 `var a *int` means that variable a is a pointer to a integer values;  
 `b := &a` means that c gets the memory address of value b.  
 It's rare case that variable is needed sometimes as value and sometimes as pointer. It's why we defined player as `*Object` and initialized by `&Object{}` - thank to that method of declaring, we won't need to tinker with `*` and `&` all the time.
+
+[Code for part 2 - generalizing](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/tree/week_2_-_part_2_-_the_object_and_the_map_-_generalizing)
 
 # The map
 
