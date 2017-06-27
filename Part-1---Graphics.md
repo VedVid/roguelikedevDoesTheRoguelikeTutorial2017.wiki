@@ -74,4 +74,4 @@ Put `printPlayer` into main loop:
 
 Complete python tutorial adds code for switching fullscreen, but it's supported by BearLibTerminal natively. 
 
-[Complete code for part 1](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/tree/week_2_-_part_1_-_graphics)
+[Complete code for part 1](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/01/main.go)
