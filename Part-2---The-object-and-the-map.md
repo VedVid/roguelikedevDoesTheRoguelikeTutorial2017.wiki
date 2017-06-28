@@ -106,7 +106,7 @@ But at start, we should adjust size of window - it worked great for BearLib chec
     mapSizeX    = windowSizeX  
     mapSizeY    = windowSizeY - 5
 
-According to python's tutorial, next step is about defining colours. But we won't declare it as global variables. Instead, we'll use `blt.Set` to add new palette: `blt.Set("palette: colorDarkWall = #000064, colorDarkGround = #323296")`. Add it to the init function. Now you can use that colours by `[color=color_name]` flag, in the same way as in `draw` method.
+According to python's tutorial, next step is about defining colours. But we won't declare it as constants. Instead, we'll use `blt.Set` to add new palette: `blt.Set("palette: colorDarkWall = #000064, colorDarkGround = #323296")`. Add it to the init function. Now you can use that colours by `[color=color_name]` flag, in the same way as in `draw` method.
 
 Next thing to do is to declare `Tile` struct. It's very similar to `Object` struct and fullfils similar role: it would store data of specific map cell.  
 
