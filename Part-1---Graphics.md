@@ -51,7 +51,7 @@ Then write new `printPlayer` function:
     }
 
 As I wrote earlier, BearLibTerminal works with Layers. It means that we could group some objects (symbols, etc.) and handle them separately. For example, Clear cleans all layers, but ClearArea only the current one.  
-So, printPlayer sets current layer to 0, clear whole screen, then prints player character on specific cell.
+So, printPlayer sets current layer to 0, clears whole screen, then prints player character on specific cell.
 
 Put `printPlayer` into main loop:  
 
