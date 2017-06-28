@@ -1,4 +1,4 @@
-## Part 0 - set environment up.
+## Part 0 - Set environment up.
 
 ### You need some components to start. 
 
