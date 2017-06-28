@@ -37,7 +37,7 @@ Handling player's controls is pretty easy:
             playerX++  
 
 Application is reading input in main loop already (by `key := blt.Read()`) so we are passing that as argument. Keycodes are integers. That function change global coordinates playerY and playerX.  
-In Python, changing coordinates that function looks like `playerx += 1` but Go supports short notation for in- and decrementing values by 1.
+In Python, changing coordinates looks like `playerx += 1` but Go supports short notation for in- and decrementing values by 1.
 
 *Showing @ at the screen* also was dummy, to be honest. We'll need more elaborate function for player drawing. So, let's remove `blt.Print` from main loop.  
 Then write new `printPlayer` function:
