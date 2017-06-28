@@ -80,6 +80,7 @@ Then we need to update our main loop. Variables `playerX`, `playerY` and functio
         }  
     }
 
+Go use `&&` and `||` as logical opearators instead of Python's keyword `and` and `or`.  
 Flow of this program is simple. BearLib console refreshes itself at start of every turn, then app waits for player's action. After receiving input, key is considered for loop breaking and moving character, then objects are re-drawing on their new coordinates.
 
 At the end, add `player.draw()` on the end of init file.
@@ -95,6 +96,89 @@ It's rare case that variable is needed sometimes as value and sometimes as point
 
 [Code for part 2 - generalizing](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/02a/main.go)
 
-# The map
+## The map
+`first draft`  
+We have structured concept of player, and good core for creating other objects. It's time to work on the map generation. One of the easiest way to store map data is to create 2d array / slice of `*Tile`.  
+But at start, we should adjust size of window - it worked great for BearLib checking, but dungeon could be bigger. So, change windowSizeX to 80 and windowSizeY to 50, then add mapSizeX and mapSizeY. Map will be a bit smaller than screen to provide room for UI. Also, you can change font size to fit window to your monitor.
 
-*Work in progress...*
+    windowSizeX = 80  
+    windowSizeY = 50  
+    mapSizeX    = windowSizeX  
+    mapSizeY    = windowSizeY - 5
+
+According to python's tutorial, next step is about defining colours. But we won't declare it as global variables. Instead, we'll use `blt.Set` to add new palette: `blt.Set("palette: colorDarkWall = #000064, colorDarkGround = #323296")`. Add it to the init function. Now you can use that colours by `[color=color_name]` flag, in the same way as in `draw` method.
+
+Next thing to do is to declare `Tile` struct. It's very similar to `Object` struct and fullfils similar role: it would store data of specific map cell.  
+
+    type Tile struct {  
+        blocked      bool  
+        blocks_sight bool  
+    }
+
+For now we will add only two fields. `blocked` stands for cells that blocks movement (like walls) and `blocks_sight` means that cell will block player's field of view - but this one irrelevant for now.  
+
+Map generation will be stored in one function, called `makeMap`. We'll store that array globally as `board`. Go doesn't support [list comprehensions](https://docs.python.org/3/tutorial/datastructures.html#list-comprehensions), so we need to create slice of empty slices   
+
+    func makeMap() {  
+        /*Function makeMap creates dungeon map by  
+        creating empty 2d array then filling it by Tiles*/  
+        newMap := make([][]*Tile, mapSizeX)  
+        for i := range newMap {  
+            newMap[i] = make([]*Tile, mapSizeY)  
+        }
+
+then iterate through it and fill every slice by `Tile`.
+
+        for x := 0; x < mapSizeX; x++ {  
+            for y := 0; y < mapSizeY; y++ {  
+                if y == 0 || y == mapSizeY-1 || x == 0 || x == mapSizeX-1 {  
+                    newMap[x][y] = &Tile{true, true}  
+                } else {  
+                    newMap[x][y] = &Tile{false, false}  
+                }  
+            }  
+        }
+
+Conditional creates *frame* made of walls around the map by adding *Tile that have `blocked` and `blocks_sight` set to true. As you see, accessing specific tile is easy to do by `[x][y]`, where x, y are column and row of map.
+
+Now we need to draw Tiles on the screen. Number of things to draw will increment with time so it makes sense to create separate `renderAll` function.
+
+    func renderAll() {  
+        /*Function renderAll handles display;  
+        draws floors and walls with regard to board[x][y] *Tile, then  
+        use (obj *Object) draw() method with list of game objects*/   
+        for y := 0; y < mapSizeY; y++ {  
+            for x:= 0; x < mapSizeX; x++ {    
+                if board[x][y].blocked == true {  
+                    txt := "[color=colorDarkWall]#"  
+                    blt.Print(x, y, txt)  
+                } else {  
+                    txt := "[color=colorDarkGround]."  
+                    blt.Print(x, y, txt)  
+                }  
+            }
+        }
+        for j := 0; j < len(objects); j++ {  
+            n := objects[j]  
+            n.draw()  
+    }
+
+As explained in comment, `renderAll` starts by iterating through whole map, then checks if specific tile is blocked or not. Blocked tiles are drawn as # (so, walls) and not blocked as . (floor). After that, our old drawing from main loop is included. Then we need to replace main loop drawing by `renderAll`.
+
+Personally, I don't like how original renderAll works, especially these hardcoded hashes and dots, so probably I'll change it in future for drawing Tile.char - but not now, *sameness* etc.
+
+Next we need to tweak `move` method because player should not be able to walk over blocked cells. Simple add check for blocked field on cell intended to pass:
+
+    func (obj *Object) move(dx, dy int) {  
+        /* move is method for handling objects movement;  
+        it receives pointer to object, then checks cell for blocked field,  
+        and adds arguments to object values if tile is passable*/  
+        if board[obj.x+dx][obj.y+dy].blocked == false {  
+            obj.x += dx  
+            obj.y += dy  
+        }  
+    }
+
+At the end, call makeMap before main loop.
+
+[Code for part 2 - the map](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/02b/main.go)
