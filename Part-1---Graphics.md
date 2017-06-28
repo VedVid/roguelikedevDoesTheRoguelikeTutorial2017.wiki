@@ -8,7 +8,7 @@ Now, we are going to show **@** on the screen.
 Basics of Print function are very straightforward - we are specifying where BearLib should start printing by x, y coordinates, then add text to show. In that case, we are printing only one character. `blt.Print(windowSizeX/2, windowSizeY/2, "@")` will display '@' at the center of screen. It should replace our old, dummy `Hello, r/roguelikedev!` text.
 
 ## Moving around
-`second draft`
+`second draft`  
 It's a game, so we need to add some sort of interactions. At start - player movement. 
 
 It's necessary to track player's position on the board. To do that, we'll use global variables.
