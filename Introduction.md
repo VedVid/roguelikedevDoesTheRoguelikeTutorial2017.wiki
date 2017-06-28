@@ -6,4 +6,4 @@ First of all, I'm not an experienced Go developer. I suppose that my code will b
 
 This is not supposed to be a complete tutorial - due both my skill level, and the nature of these articles. It is just some write-ups of the differences. You probably have to have already read the python+libtcod tutorial to make sense of things.
 
-Thanks to @Lokathor for correcting my English.
+`Thanks to @Lokathor for correcting my English.`
