@@ -117,3 +117,5 @@ It begins by printing the text "Hello, r/roguelikedev!", then starts a potential
 As you might notice, Go has its own quirks. For example, where are all the semicolons? They are hidden. It means that they are present for compiler, but you don't need to write them as an element of your code. Another small strange thing is the Go style guide. Everything is written as mixedCase (aka camelCase), even variables. But why is the first letter of a function name sometimes small and sometimes big? It's a matter of syntax: `fooBar` is private to that file, and `FooBar` is an exported function that is accessible from other files.
 
 [Complete code for part 0](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/00/main.go)
+
+`Thanks to @Lokathor for correcting my English.`
