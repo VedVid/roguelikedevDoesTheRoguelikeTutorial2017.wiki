@@ -83,7 +83,9 @@ Then we need to update our main loop. Variables `playerX`, `playerY` and functio
 Go use `&&` and `||` as logical opearators instead of Python's keyword `and` and `or`.  
 Flow of this program is simple. BearLib console refreshes itself at start of every turn, then app waits for player's action. After receiving input, key is considered for loop breaking and moving character, then objects are re-drawing on their new coordinates.
 
-At the end, add `player.draw()` on the end of init file.
+We can also make NPC, in the same way as player, but change glyph color to yellow. Also, would be nice if player would be drawn over npc if the collides, so change player.layer to 1.
+
+At the end, add `player.draw()` and `npc.draw()` on the end of init file.
 
 ### Few words about pointers  
 `second draft`  
