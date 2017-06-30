@@ -15,9 +15,9 @@ So, let's definite our first struct!
         color string
     }
 
-Layers stand's for default layer of object, x and y for coordinates, char for icon representing object, and color. Then we need to initialize player as Object. Put `player = &Object{0, windowSizeX / 2, windowSizeY / 2, "@", "white"} at the end of init function.
+Layers stands for default layer of object, x and y for coordinates, char for icon representing object, and color. Then we need to initialize player as Object. Put `player = &Object{0, windowSizeX / 2, windowSizeY / 2, "@", "white"} at the end of init function.
 
-It was easy, now it's time for write methods to handle that struct. Methods are functions with *receiver* where receiver is struct type. They looks like `func (receiverName receiverType) function_name()`. 
+It was easy, now it's time for write methods to handle that struct. Methods are functions with *receiver* where receiver is struct type. They looks like `func (receiverName receiverType) functionName()`. 
 
     func (obj *Object) move(dx, dy int) {  
         /*move is method for handling objects movement;  
@@ -38,7 +38,7 @@ It was easy, now it's time for write methods to handle that struct. Methods are 
         blt.Layer(layer)  
         blt.ClearArea(x, y, w, h)
 
-We are defining type of struct we are going to use with specific method, then we can change its properties by calling generic name that is specified as receiver.  
+We are defining type of struct we are going to use with specific method, then we can change its properties by calling receiver name.  
 These methods can be called alongside existing strings. For example, `player.move(-1, 0)` would change player's coordinates in the same way as old `playerX--` inside handleKeys. So, let's adapt `handleKeys` to new method.
 
     func handleKeys(key int) {
@@ -80,10 +80,10 @@ Then we need to update our main loop. Variables `playerX`, `playerY` and functio
         }  
     }
 
-Go use `&&` and `||` as logical opearators instead of Python's keyword `and` and `or`.  
-Flow of this program is simple. BearLib console refreshes itself at start of every turn, then app waits for player's action. After receiving input, key is considered for loop breaking and moving character, then objects are re-drawing on their new coordinates.
+Go use `&&` and `||` as logical opearators instead of Python's `and` and `or` keywords.  
+Flow of this program is simple. BearLib console refreshes itself at start of every turn, then app waits for player's action. After receiving input, key is considered for loop breaking or moving character, then objects are re-drawing on their new coordinates.
 
-We can also make NPC, in the same way as player, but change glyph color to yellow. Also, would be nice if player would be drawn over npc if the collides, so change player.layer to 1.
+We can also make NPC, in the same way as player, but change glyph color to yellow. Also, would be nice if player would be drawn over npc if they collides, so change player.layer to 1.
 
 At the end, add `player.draw()` and `npc.draw()` on the end of init file.
 
@@ -91,17 +91,17 @@ At the end, add `player.draw()` and `npc.draw()` on the end of init file.
 `second draft`  
 
 What the pointer, `*` and `&` mean? It can be confusing at start, especially that python doesn't have pointers.  
-In Go, arguments are passing by value, ie value is copied into function and *base variable* remains unchanged by default. For example, if x == 5, zero-ing it by `make_it_zero(x)` won't affect original x. To do this, you need to use pointer - reference to location in memory where value is stored. Using pointers requires use of `*` and `&` symbols. Covering basics only:  
+In Go, arguments are passing by value, ie value is copied into function and *base variable* remains unchanged by default. For example, if x == 5, zero-ing it by `makeItZero(x)` won't affect original x. To do this, you need to use pointer - reference to location in memory where value is stored. Using pointers requires use of `*` and `&` symbols. Covering basics only:  
 `var a *int` means that variable a is a pointer to a integer values;  
-`b := &a` means that c gets the memory address of value b.  
+`b := &a` means that b gets the memory address of value a.  
 It's rare case that variable is needed sometimes as value and sometimes as pointer. It's why we defined player as `*Object` and initialized by `&Object{}` - thank to that manner of declaring, we won't need to tinker with `*` and `&` all the time.
 
 [Code for part 2 - generalizing](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/02a/main.go)
 
 ## The map
 `first draft`  
-We have structured concept of player, and good core for creating other objects. It's time to work on the map generation. One of the easiest way to store map data is to create 2d array / slice of `*Tile`.  
-But at start, we should adjust size of window - it worked great for BearLib checking, but dungeon could be bigger. So, change windowSizeX to 80 and windowSizeY to 50, then add mapSizeX and mapSizeY. Map will be a bit smaller than screen to provide room for UI. Also, you can change font size to fit window to your monitor.
+We have player structure already, and good core for creating other objects. It's time to work on the map generation. One of the easiest way to store map data is to create 2d array / slice of `*Tile`.  
+But at start, we should adjust size of window - small values worked great for BearLib checking, but dungeon could be bigger. So, change windowSizeX to 80 and windowSizeY to 50, then add mapSizeX and mapSizeY. Map will be a bit smaller than screen to provide room for UI. Also, you can change font size to fit window to your screen resolution.
 
     windowSizeX = 80  
     windowSizeY = 50  
@@ -165,9 +165,9 @@ Now we need to draw Tiles on the screen. Number of things to draw will increment
             n.draw()  
     }
 
-As explained in comment, `renderAll` starts by iterating through whole map, then checks if specific tile is blocked or not. Blocked tiles are drawn as # (so, walls) and not blocked as . (floor). After that, our old drawing from main loop is included. Then we need to replace main loop drawing by `renderAll`.
+As explained in comment, `renderAll` starts by iterating through whole map, then checks if specific tile is blocked or not. Blocked tiles are drawn as # (so, walls) and not blocked as . (floor). After that, our old drawing code from main loop is included. Then we need to replace main loop drawing by `renderAll`.
 
-Personally, I don't like how original renderAll works, especially these hardcoded hashes and dots, so probably I'll change it in future for drawing Tile.char - but not now, *sameness* etc.
+Personally, I don't like how original tutorial's renderAll works, especially these hardcoded hashes and dots, so probably I'll change it in future by drawing Tile.char - but not now, due to *sameness* principle of my write-ups.
 
 Next we need to tweak `move` method because player should not be able to walk over blocked cells. Simple add check for blocked field on cell intended to pass:
 
