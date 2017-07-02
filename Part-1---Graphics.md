@@ -85,3 +85,5 @@ func loopOver() {
 Complete python tutorial adds code for switching fullscreen, but it's supported by BearLibTerminal natively. 
 
 [Complete code for part 1](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/01/main.go)
+
+`Thanks to @Lokathor for correcting my English.`
