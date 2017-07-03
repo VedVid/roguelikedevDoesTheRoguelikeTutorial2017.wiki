@@ -181,7 +181,7 @@ func renderAll() {
 ```
 
 As explained in the comment, `renderAll` starts by iterating through the whole map, then checks if specific tile is blocked or not. Blocked tiles are drawn as # (walls) and not blocked as . (floor). 
-After that, our old drawing code from the main loop is included. Then we need to replace the main loop drawing by renderAll.
+After that, our old drawing code from the main loop is included. Then we need to replace old drawing by renderAll.
 
 Personally, I don't like how original tutorial's `renderAll` works, especially these hardcoded hashes and dots, so probably I'll change it in future by drawing `Tile.char` - but not now, due to sameness principle of my write-ups.
 
