@@ -202,3 +202,5 @@ func (obj *Object) move(dx, dy int) {
 At the end, call `makeMap()` before main loop.
 
 [Code for part 2 - the map](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/02b/main.go)
+
+`Thanks to my good friend coran for correcting my English.`
