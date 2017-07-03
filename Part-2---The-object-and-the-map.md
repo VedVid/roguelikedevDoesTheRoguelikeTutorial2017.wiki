@@ -15,7 +15,7 @@ So, let's definite our first struct!
         color string
     }
 
-Layers stands for default layer of object, x and y for coordinates, char for icon representing object, and color. Then we need to initialize player as Object. Put `player = &Object{0, windowSizeX / 2, windowSizeY / 2, "@", "white"} at the end of init function.
+Layers stands for default layer of object, x and y for coordinates, char for icon representing object, and color. Then we need to initialize player as Object. Put `player = &Object{0, windowSizeX / 2, windowSizeY / 2, "@", "white"}` at the end of init function.
 
 It was easy, now it's time for write methods to handle that struct. Methods are functions with *receiver* where receiver is struct type. They looks like `func (receiverName receiverType) functionName()`. 
 
