@@ -189,4 +189,4 @@ func makeMap() {
 }  
 ```
 
-TODO: make function randIntRange; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
+TODO: check neccessity of pointers in Rect methods; make function randIntRange; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
