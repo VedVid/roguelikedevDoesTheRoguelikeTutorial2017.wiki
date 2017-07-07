@@ -97,3 +97,96 @@ func makeMap() {
 ```  
 
 [Code for part 3 - dungeon building blocks](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/03a/main.go)
+
+## Dungeon generator  
+`first draft`  
+The whole point of existing roguelike games is procedural generation, so we are going to create true dungeon generator now. Roguebasin tutorial's principles are simple: create number of rooms, make it sure that they are not overlapping, then connect them by tunnels.
+
+At start, we need to code two auxiliary methods: `center` for getting center cell of room, and `intersect` for overlapping check:
+
+```go  
+func (room *Rect) center() (cx, cy int) {  
+    /*center is method that gets center cell of room*/  
+    centerX := (room.x + (room.x + room.h)) / 2  
+    centerY := (room.y + (room.y + room.w)) / 2  
+    return centerX, centerY  
+}  
+  
+func (room *Rect) intersect(other *Rect) bool {  
+    /*intersect is method that checks by coordinates comparison  
+    if rooms (room and other) are not overlapping;  
+    returns true or false*/  
+    cond1 := (room.x <= other.x+other.w)  
+    cond2 := (room.x+room.w >= other.x)  
+    cond3 := (room.y <= other.y+other.h)  
+    cond4 := (room.y+room.h >= other.y)  
+    return (cond1 && cond2 && cond3 && cond4)  
+}  
+```
+
+Our generator needs to basic data to operate, like size and number of rooms. So, we'll provide it as constants:
+
+```go  
+roomMaxSize = 10  
+roomMinSize = 6  
+maxRooms    = 30  
+```
+
+Finally, we can start to code map generator. At start, remove old, useless code (hardcoded rooms, tunnel, and player location). After modifications I'll describe later, whole makeMap function should looks like
+
+```go  
+func makeMap() {  
+    /*Function makeMap creates dungeon map by:  
+    - creating empty 2d array then filling it by Tiles;  
+    - creating new room that doesn't overlap other rooms;  
+    - connects rooms using tunnels*/
+    var rooms []*Rect  
+    newMap := make([][]*Tile, mapSizeX)  
+    for i := range newMap {  
+        newMap[i] = make([]*Tile, mapSizeY)  
+    }  
+    for x := 0; x < mapSizeX; x++ {  
+        for y := 0; y < mapSizeY; y++ {  
+            newMap[x][y] = &Tile{true, true}  
+        }  
+    }  
+    board = newMap  
+    numRooms := 0  
+    for i := 0; i < maxRooms; i++ {  
+        w := rand.Intn(roomMaxSize-roomMinSize) + roomMinSize  
+        h := rand.Intn(roomMaxSize-roomMinSize) + roomMinSize  
+        x := rand.Intn(mapSizeX - w - 1)  
+        y := rand.Intn(mapSizeY - h - 1)  
+        newRoom := &Rect{x, y, w, h}  
+        failed := false  
+        for j := 0; j < len(rooms); j++ {  
+            otherRoom := rooms[j]  
+            if newRoom.intersect(otherRoom) == true {  
+                failed = true  
+                break  
+            }  
+        }  
+        if failed == false {  
+            createRoom(newRoom)  
+            newX, newY := newRoom.center()  
+            if numRooms == 0 {  
+                player.x = newX  
+                player.y = newY  
+            } else {  
+                prevX, prevY := rooms[numRooms-1].center()  
+                if rand.Intn(1+1) == 1 {  
+                    horizontalTunnel(prevX, newX, prevY)  
+                    verticalTunnel(prevY, newY, newX)  
+                } else {  
+                    verticalTunnel(prevY, newY, prevX)  
+                    horizontalTunnel(prevX, newX, newY)  
+                }  
+            }  
+            rooms = append(rooms, newRoom)  
+            numRooms++  
+        }  
+    }  
+}  
+```
+
+TODO: make function randIntRange; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
