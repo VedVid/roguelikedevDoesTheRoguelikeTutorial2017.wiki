@@ -1,0 +1,99 @@
+# Part 3 - The dungeon
+
+## Dungeon building blocks  
+`first draft`  
+We know how to access specific map tiles. It's time to make proper dungeon generator instead of empty map.
+
+We'll start with new `Rect` struct that will help with creating rooms.
+
+```go  
+type Rect struct {  
+    x, y int  
+    w, h int  
+}  
+```
+
+Now we can get room borders by using start `x` and `y` coordinates, and given `w`idth and `h`eight. We'll use it with new `createRoom(room Rect)`:  
+
+```go  
+func createRoom(room Rect) {  
+    /*Function createRoom uses Rect struct for  
+    marking specific area as passable;  
+    takes initial [x][y]cell and width, height of room,  
+    then iterates through map*/  
+    for x := room.x + 1; x < room.x+room.w; x++ {  
+        for y := room.y + 1; y < room.y+room.h; y++ {  
+            board[x][y].blocked = false  
+            board[x][y].blocksSight = false  
+        }  
+    }  
+}  
+```
+
+Creating rooms is not enough - we need to connect them by tunnels. But first, we'll write two small auxiliary functions that will return bigger and smaller value of two integers. It's strange that native library doesn't have such a functions built-in.
+
+```go  
+func min(a, b int) int {  
+    if a < b {  
+        return a  
+    }  
+    return b  
+}  
+  
+func max(a, b int) int {  
+    if a > b {  
+        return a  
+    }  
+    return b  
+}  
+```
+
+Now, we can start to work on tunneling:  
+
+```go  
+func horizontalTunnel(x1, x2, y int) {  
+    /*Function horizontalTunnel carves passable area  
+    from x1 to x2 on y row*/  
+    for x := min(x1, x2); x < max(x1, x2)+1; x++ {  
+        board[x][y].blocked = false  
+        board[x][y].blocksSight = false  
+    }  
+}  
+    
+func verticalTunnel(y1, y2, x int) {  
+    /*Function verticalTunnel carves passable area  
+    from y1 to y2 on x column*/  
+    for y := min(y1, y2); y < max(y1, y2)+1; y++ {  
+        board[x][y].blocked = false  
+        board[x][y].blocksSight = false  
+    }  
+}  
+```
+
+For testing our new functions, we need to modify `makeMap` function. All map cells starts as blocked; `createRoom` makes passable two areas, then horizontalTunnel connects these rooms:
+
+```go  
+func makeMap() {  
+    /*Function makeMap creates dungeon by  
+    creating empty 2d array then filling it by Tiles*/  
+    newMap := make([][]*Tile, mapSizeX)  
+    for i := range newMap {  
+        newMap[i] = make([]*Tile, mapSizeY)  
+    }  
+    for x := 0; x < mapSizeX; x++ {  
+        for y := 0; y < mapSizeY; y++ {  
+            newMap[x][y] = &Tile{true, true}  
+        }  
+    }  
+    board = newMap  
+    room1 := Rect{20, 15, 10, 15}  
+    room2 := Rect{50, 15, 10, 15}  
+    createRoom(room1)  
+    createRoom(room2)  
+    horizontalTunnel(25, 55, 23)  
+    player.x = 25  
+    player.y = 23  
+}  
+```  
+
+[Code for part 3 - dungeon building blocks](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/03a/main.go)
