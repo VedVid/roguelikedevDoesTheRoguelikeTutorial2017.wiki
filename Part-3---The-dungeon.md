@@ -124,6 +124,8 @@ func (room *Rect) intersect(other *Rect) bool {
 }  
 ```
 
+It's simple enough: `center` gets middle cell of the room by division room height and width; `intersect` checks for overlapping by comparing rooms coordinates and size.
+
 Our generator needs to basic data to operate, like size and number of rooms. So, we'll provide it as constants:
 
 ```go  
@@ -188,5 +190,14 @@ func makeMap() {
     }  
 }  
 ```
+
+Basic algorithm is rather simple, but a bit verbose. We'll set room width and height, and starting `x` and `y`. Random integer generation using Go standard library is a bit clunky - rand.Intn takes only one argument, then returns [0, n), so: value between 0 and argument-1. If we need to get random integer withing range, we need to use small workaround: get random int of (maxValue-minValue), then add minValue to received result.  
+You can write helper function `randIntRange`:  
+```go  
+func randIntRange(a, b int) int {  
+    return rand.Intn(b-a) + a  
+```  
+Then change `w` and `h` to `randIntRange(roomMinSize, roomMaxSize)`.  
+
 
 TODO: check neccessity of pointers in Rect methods; make function randIntRange; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
