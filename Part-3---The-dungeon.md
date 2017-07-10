@@ -198,6 +198,7 @@ func randIntRange(a, b int) int {
     return rand.Intn(b-a) + a  
 ```  
 Then change `w` and `h` to `randIntRange(roomMinSize, roomMaxSize)`.  
-`newRoom` is *designed* by `&Rect{x, y, w, h}`. Next, we are looping through rooms slice and checking if new room doesn't overlap existing ones. If not, use `createRoom` with `newRoom`, then get its center coordinates as `newX` and `newY`. If it is first room of new map, put player in.
+`newRoom` is *designed* by `&Rect{x, y, w, h}`. Next, we are looping through rooms slice and checking if new room doesn't overlap existing ones. If not, use `createRoom` with `newRoom`, then get its center coordinates as `newX` and `newY`. If it is first room of new map, put player in.  
+If not, we need to use tunneling functions to connect new room to existing dungeon.
 
-TODO: check neccessity of pointers in Rect methods; make function randIntRange; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
+TODO: check necessity of pointers in Rect methods; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
