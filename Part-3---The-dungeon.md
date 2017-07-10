@@ -191,13 +191,13 @@ func makeMap() {
 }  
 ```
 
-Basic algorithm is rather simple, but a bit verbose. We'll set room width and height, and starting `x` and `y`. Random integer generation using Go standard library is a bit clunky - rand.Intn takes only one argument, then returns [0, n), so: value between 0 and argument-1. If we need to get random integer withing range, we need to use small workaround: get random int of (maxValue-minValue), then add minValue to received result.  
+Basic algorithm is rather simple, but a bit verbose. We'll set room width and height (random value between maximal and minimal size), and starting `x` and `y` (random coordinates that fits room into dungeon borders). Random integer generation from Go standard library is a bit clunky - rand.Intn takes only one argument, then returns [0, n), so: value between 0 and argument-1. If we need to get random integer withing range, we need to use small workaround: get random int of (maxValue-minValue), then add minValue to received result.  
 You can write helper function `randIntRange`:  
 ```go  
 func randIntRange(a, b int) int {  
     return rand.Intn(b-a) + a  
 ```  
 Then change `w` and `h` to `randIntRange(roomMinSize, roomMaxSize)`.  
-
+New room is created by `&Rect{x, y, w, h}`. Next, we are looping through rooms slice and checking if new room doesn't overlap existing ones.
 
 TODO: check neccessity of pointers in Rect methods; make function randIntRange; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
