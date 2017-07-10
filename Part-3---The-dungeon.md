@@ -198,6 +198,6 @@ func randIntRange(a, b int) int {
     return rand.Intn(b-a) + a  
 ```  
 Then change `w` and `h` to `randIntRange(roomMinSize, roomMaxSize)`.  
-New room is created by `&Rect{x, y, w, h}`. Next, we are looping through rooms slice and checking if new room doesn't overlap existing ones.
+`newRoom` is *designed* by `&Rect{x, y, w, h}`. Next, we are looping through rooms slice and checking if new room doesn't overlap existing ones. If not, use `createRoom` with `newRoom`, then get its center coordinates.
 
 TODO: check neccessity of pointers in Rect methods; make function randIntRange; explain double returns; explain why 1+1 in rand.Intn instead of 2 or 1; explain makeMap.
