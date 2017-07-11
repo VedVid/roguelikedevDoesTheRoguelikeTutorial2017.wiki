@@ -1,10 +1,10 @@
 # Part 3 - The dungeon
 
 ## Dungeon building blocks  
-`first draft`  
-We know how to access specific map tiles. It's time to make proper dungeon generator instead of empty map.
+`second draft`  
+It's time to make proper dungeon generator instead of an empty map.
 
-We'll start with new `Rect` struct that will help with creating rooms.
+We'll start with new `Rect` struct that will help us to create rooms.
 
 ```go  
 type Rect struct {  
@@ -13,13 +13,13 @@ type Rect struct {
 }  
 ```
 
-Now we can get room borders by using start `x` and `y` coordinates, and given `w`idth and `h`eight. We'll use it with new `createRoom(room Rect)`:  
+Now we can specify room size and its place on map by using `x` and `y` as start coordinates, and given `w`idth and `h`eight. We'll use it with new `createRoom(room Rect)` function:  
 
 ```go  
 func createRoom(room Rect) {  
     /*Function createRoom uses Rect struct for  
     marking specific area as passable;  
-    takes initial [x][y]cell and width, height of room,  
+    takes initial [x][y]cell, width and height of room,  
     then iterates through map*/  
     for x := room.x + 1; x < room.x+room.w; x++ {  
         for y := room.y + 1; y < room.y+room.h; y++ {  
@@ -30,7 +30,7 @@ func createRoom(room Rect) {
 }  
 ```
 
-Creating rooms is not enough - we need to connect them by tunnels. But first, we'll write two small auxiliary functions that will return bigger and smaller value of two integers. It's strange that standard library doesn't have such a functions built-in.
+Creating rooms is not enough to make proper dungeon generator - at least in our case. We need to connect rooms by the tunnels. But first, we'll write two small auxiliary functions that will return bigger and smaller value of two integers. Unfortunately, Go's standard library doesn't have such a functions built-in.
 
 ```go  
 func min(a, b int) int {  
@@ -42,7 +42,7 @@ func min(a, b int) int {
 }  
   
 func max(a, b int) int {  
-    /*func min returns bigger of two integers*/  
+    /*func max returns bigger of two integers*/  
     if a > b {  
         return a  
     }  
@@ -72,7 +72,7 @@ func verticalTunnel(y1, y2, x int) {
 }  
 ```
 
-For testing our new functions, we need to modify `makeMap` function. All map cells starts as blocked; `createRoom` makes passable two areas, then horizontalTunnel connects these rooms:
+For testing our new functions, we need to modify `makeMap` function. All map cells should start blocked; we'll use `createRoom` to makes two rectangular areas of passable tiles, then horizontalTunnel to connect them:
 
 ```go  
 func makeMap() {  
