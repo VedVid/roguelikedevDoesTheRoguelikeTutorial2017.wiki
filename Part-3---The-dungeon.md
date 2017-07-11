@@ -13,7 +13,7 @@ type Rect struct {
 }  
 ```
 
-Now we can specify room size and its place on map by using `x` and `y` as start coordinates, and given `w`idth and `h`eight. We'll use it with new `createRoom(room Rect)` function:  
+Now we can specify room data: its size and place on map by using `x` and `y` as start coordinates, and given `w`idth and `h`eight. We'll use it with new `createRoom(room Rect)` function:  
 
 ```go  
 func createRoom(room Rect) {  
@@ -101,10 +101,10 @@ func makeMap() {
 [Code for part 3 - dungeon building blocks](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/03a/main.go)
 
 ## Dungeon generator  
-`first draft`  
-The whole point of existing roguelike games is procedural generation, so we are going to create true dungeon generator now. Roguebasin tutorial's principles are simple: create number of rooms, make it sure that they are not overlapping, then connect them by tunnels.
+`second draft`  
+Procedurally generation of maps is probably the most important feature of the roguelikes, so we are going to create true dungeon generator. Roguebasin tutorial's principles are simple: create some rooms, make it sure that they are not overlapping, then connect them by tunnels.
 
-At start, we need to code two auxiliary methods: `center` for getting center cell of room, and `intersect` for overlapping check:
+At start, we need to write two auxiliary methods: `center` for getting coordinates of room's center, and `intersect` for overlapping check:
 
 ```go  
 func (room *Rect) center() (cx, cy int) {  
@@ -136,7 +136,7 @@ roomMinSize = 6
 maxRooms    = 30  
 ```
 
-Finally, we can start to code map generator. At start, remove old, useless code (hardcoded rooms, tunnel, and player location). After modifications I'll describe later, whole makeMap function should looks like
+Finally, we can start to code map generator. At start, remove old, useless code (hardcoded rooms, tunnel, and player location). After modifications I'll describe later, whole makeMap function should looks like this:
 
 ```go  
 func makeMap() {  
@@ -193,22 +193,26 @@ func makeMap() {
 }  
 ```
 
-Basic algorithm is rather simple, but a bit verbose. We'll set room width and height (random value between maximal and minimal size), and starting `x` and `y` (random coordinates that fits room into dungeon borders). Random integer generation from Go standard library is a bit clunky - rand.Intn takes only one argument, then returns [0, n), so: value between 0 and argument-1. If we need to get random integer withing range, we need to use small workaround: get random int of (maxValue-minValue), then add minValue to received result.  
-You can write helper function `randIntRange`:  
+Basic algorithm is rather simple, but a bit verbose. We set room width and height (random value between maximal and minimal size), and starting `x` and `y` (random coordinates that won't cross dungeon borders). Random integer generation from Go standard library is a bit clunky - rand.Intn takes only one argument, then returns [0, n) (value between 0 and argument-1). If we need to get random integer withing range, we need to use small workaround: get random int of (maxValue-minValue), then add minValue to received result.  
+But it looks a bit messy, so you can write helper function `randIntRange`:
+
 ```go  
 func randIntRange(a, b int) int {  
     /*func randIntRange returns random integer withing specified range;
     uses rand.Intn(n) from standard library that returns [0, n)*/  
     return rand.Intn(b-a) + a  
-```  
+}  
+```
+
 Then change `w` and `h` to `randIntRange(roomMinSize, roomMaxSize)`.  
-`newRoom` is *designed* by `&Rect{x, y, w, h}`. Next, we are looping through rooms slice and checking if new room doesn't overlap existing ones. If not, use `createRoom` with `newRoom`, then get its center coordinates as `newX` and `newY` - we will need it later. If it is first room of new map, put player in.  
-If not, we need to use tunneling functions to connect new room to existing dungeon. We need to start with getting center of previously created room, so `prevX, prevY := rooms[numRooms-1].center()`. Sometimes it's impossible to connect two tunnels by single horizontal or vertical tunnel. In that case, it's necessary to use two tunnels - one vertical and one horizontal. We use *coin flip* to decide if generator will start with vertical or horizontal tunnel. Why I coded it as rand.Intn(1+1)? As I wrote earlier, max value that rand.Intn(n) returns is n-1. So, if we need to flip coin (so get values 0 or 1) we need to declare 2 instead of 1 as Intn argument. But *for me* it's easier to remember about that issue by use `+1` than plain pass bigger value. For example, `verticalTunnel` gets old room centre as starting point, then carves passable area to the center X of new room.  
-At the end of loop, our new valid room is added to rooms slice, and number of rooms increases.
+`newRoom` is *designed* by `&Rect{x, y, w, h}`. Next, we are looping through rooms slice and checking if new room doesn't overlap existing ones. If not, use `createRoom` with `newRoom`, then get its center coordinates as `newX` and `newY` - we will need them later. If it is first room of new map, put player on the center of that room.  
+If not, we need to use tunneling functions to connect new room to existing dungeon. We need to start with getting center of previously created room by `prevX, prevY := rooms[numRooms-1].center()`. Sometimes it's impossible to connect two rooms by single horizontal or vertical tunnel. In that case, it's necessary to use two tunnels - one vertical and one horizontal. We use *coin flip* to decide if generator will start carving vertical or horizontal tunnel. Why I coded it as rand.Intn(1+1)? As I wrote earlier, maximal value that rand.Intn(n) returns is n-1. So, if we need to flip coin (so get values 0 or 1) we need to declare 2 instead of 1 as Intn argument. But *for me* it's easier to remember about that issue by use `+1` rather to by passing incremented value.  
+For example, `verticalTunnel` gets old room center as starting point, then carves passable area to the center X of new room.  
+At the end of loop, our new valid room is added to the rooms slice, and the number of rooms increases.
 
 ### Double returns  
-`first draft`  
-Roguebasin tutorial use tuples for `newXY` and `prevXY`, because method `center` needs to provide two values, but in most languages, including python, it is not possible to return more than one value; as `workaround` man may put some values into data structure - list, tuple, set, etc. Go let us to use double returns, without type restrictions. Also, you will need to assign two variables to call that function properly, but as usual you can skip unwanted variable declaration by `_`. Example:
+`second draft`  
+Roguebasin tutorial use tuples for `newXY` and `prevXY`. Method `center` needs to provide two values, but in most languages, including python, it is not possible to return more than one value; as `workaround` we could put some values into data structure - list, tuple, set, etc. Go let us to use double returns, without type restrictions. You will need to assign two variables to call such a function properly, but as usual you can skip unwanted variable declaration by `_`. 
 
 ```go  
 func returnMultiple() (string, int) {  
