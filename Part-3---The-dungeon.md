@@ -202,4 +202,6 @@ Then change `w` and `h` to `randIntRange(roomMinSize, roomMaxSize)`.
 If not, we need to use tunneling functions to connect new room to existing dungeon. We need to start with getting center of previously created room, so `prevX, prevY := rooms[numRooms-1].center()`. Sometimes it's impossible to connect two tunnels by single horizontal or vertical tunnel. In that case, it's necessary to use two tunnels - one vertical and one horizontal. We use *coin flip* to decide if generator will start with vertical or horizontal tunnel. Why I coded it as rand.Intn(1+1)? As I wrote earlier, max value that rand.Intn(n) returns is n-1. So, if we need to flip coin (so get values 0 or 1) we need to declare 2 instead of 1 as Intn argument. But *for me* it's easier to remember about that issue by use `+1` than plain pass bigger value. For example, `verticalTunnel` gets old room centre as starting point, then carves passable area to the center X of new room.  
 At the end of loop, our new valid room is added to rooms slice, and number of rooms increases.
 
-TODO: explain double returns
+### Double returns  
+`first draft`  
+Roguebasin tutorial use tuples for `newXY` and `prevXY`, because method `center` needs to provide two values, but in most languages, including python, it is not possible to return more than one value; as `workaround` man may put some values into one data structure - list, tuple, set, etc. 
