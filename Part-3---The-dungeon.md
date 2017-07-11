@@ -34,6 +34,7 @@ Creating rooms is not enough - we need to connect them by tunnels. But first, we
 
 ```go  
 func min(a, b int) int {  
+    /*func min returns smaller of two integers*/  
     if a < b {  
         return a  
     }  
@@ -41,6 +42,7 @@ func min(a, b int) int {
 }  
   
 func max(a, b int) int {  
+    /*func min returns bigger of two integers*/  
     if a > b {  
         return a  
     }  
@@ -195,6 +197,8 @@ Basic algorithm is rather simple, but a bit verbose. We'll set room width and he
 You can write helper function `randIntRange`:  
 ```go  
 func randIntRange(a, b int) int {  
+    /*func randIntRange returns random integer withing specified range;
+    uses rand.Intn(n) from standard library that returns [0, n)*/  
     return rand.Intn(b-a) + a  
 ```  
 Then change `w` and `h` to `randIntRange(roomMinSize, roomMaxSize)`.  
