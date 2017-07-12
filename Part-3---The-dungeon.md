@@ -34,7 +34,7 @@ Creating rooms is not enough to make proper dungeon generator - at least in our 
 
 ```go  
 func min(a, b int) int {  
-    /*func min returns smaller of two integers*/  
+    /*Function min returns smaller of two integers*/  
     if a < b {  
         return a  
     }  
@@ -42,7 +42,7 @@ func min(a, b int) int {
 }  
   
 func max(a, b int) int {  
-    /*func max returns bigger of two integers*/  
+    /*Function max returns bigger of two integers*/  
     if a > b {  
         return a  
     }  
@@ -198,7 +198,7 @@ But it looks a bit messy, so you can write helper function `randIntRange`:
 
 ```go  
 func randIntRange(a, b int) int {  
-    /*func randIntRange returns random integer withing specified range;
+    /*Function randIntRange returns random integer withing specified range;
     uses rand.Intn(n) from standard library that returns [0, n)*/  
     return rand.Intn(b-a) + a  
 }  
