@@ -1,4 +1,4 @@
-# Field-of-view and exploration
+# Part 4 - Field-of-view and exploration
 `first draft`  
 ## Field of View (FOV) and exploration
 `first draft`  
