@@ -105,7 +105,52 @@ It's necessary to update main loop as well: we'll clear objects only if gameStat
 [Code for part 5 - game states](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/05c/main.go)
 
 ## Fighting orderly  
-`first draft`
+`first draft`  
+Next step is about turns order and player making an attack. To keep things simple, player will take turn first as `handleKeys()` action, then monsters will take own turns.
 
+After handling player action in main loop of the game, iterate through `objects` slice and print angry growling - it's simple debug-like message, to make sure that things works properly.
+
+```go  
+func loopOver() {  
+(...)  
+        playerAction = hadnleKeys(key)  
+        if playerAction == "exit" {  
+            break  
+        }  
+        if gameState == "playing" && playerAction != "didnt-take-turn" {  
+            for i := 0; i < len(objects); i++ {  
+                n := objects[i]  
+                if n != player {  
+                    fmt.Println("The", n.name, "growls!")  
+                }  
+            }  
+        }  
+(...)  
+```
+
+Remember to add `fmt` to imports for `Println` use.
+
+We won't call `player.move` directly inside `handleKeys` anymore. Instead, we are going to use new function, `playerMoveOrAttack`:
+
+```go  
+func playerMoveOrAttack(dx, dy int) {  
+    x := player.x + dx  
+    y := player.y + dy  
+    var target *Object  
+    for i := 0; i < len(objects); i++ {  
+        obj := objects[i]  
+        if obj.x == x && obj.y == y {  
+            target = obj  
+            break  
+        }  
+    }  
+    if target == nil {  
+        player.move(dx, dy)  
+    } else {  
+        fmt.Println("The", target.name, "laughts at your puny efforts to attack him!")  
+    }  
+}  
+
+As usual, code is a bit verbose, but really easy to understand: game checks if map cell that player intend to cross is occupied by monster; if is - print debug message; if isn't - moves player into that tile.
 
 TODO: update comments; maybe could I handle 'gameState' in the same way as 'playerAction'?
