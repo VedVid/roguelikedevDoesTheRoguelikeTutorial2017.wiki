@@ -134,6 +134,10 @@ We won't call `player.move` directly inside `handleKeys` anymore. Instead, we ar
 
 ```go  
 func playerMoveOrAttack(dx, dy int) {  
+    /*Function playerMoveOrAttack checks cell that  
+    player intend to cross for presence of monsters;  
+    if monster is present, prints debug message;  
+    else moves player*/  
     x := player.x + dx  
     y := player.y + dy  
     var target *Object  
