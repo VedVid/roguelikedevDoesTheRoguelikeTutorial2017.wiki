@@ -70,18 +70,32 @@ Now, update `move` method by updating old board conditional to use new function:
 `first draft`  
 Aaaand we are again in the technical stuff. The main weakness of current input system is that all actions are handled in the same way; it would become problematic, for example for inventory menus implementation. So, we need to separate player actions and other input.
 
-Begin with creating new variables: local `playerAction := "none"` at start of `loopOver` (before `for` loop) and global `gameState` that will initialize in `init()` as `"playing"`.
+In contrast to original tutorial, I decided to use string values as constants. It's much less error-prone.
+
+Begin with creating new variables: local `playerAction := "none"` at start of `loopOver` (before `for` loop) and global `gameState` that will initialize in `init()` as `playing` (`playing = "playing"` in constants).
 
 We will handle closing game inside `handleKeys` function that will return string now:
 
 ```go  
+const(  
+(...)  
+fovStep = 3  
+  
+playing = "playing"  
+exit = "exit"  
+takeTurn = "take-turn"  
+didntTakeTurn = "didnt-take-turn"  
+)  
+
+(...)  
+  
 func handleKeys(key int) string {  
     /*Function handleKeys allows to control player character  
     by reading input from main loop*/  
     if key == blt.TK_CLOSE || key == blt.TK_ESCAPE {  
-        return "exit"  
+        return exit  
     }  
-    if gameState == "playing" {  
+    if gameState == playing {  
         if key == blt.TK_UP {  
             player.move(0, -1)  
         } else if key == blt.TK_DOWN {  
@@ -91,10 +105,10 @@ func handleKeys(key int) string {
         } else if key == blt.TK_RIGHT {  
             player.move(1, 0)  
         } else {  
-            return "didnt-take-turn"  
+            return didntTakeTurn  
         }  
     }  
-    return "take-turn"  
+    return takeTurn  
 }  
 ```
 
@@ -114,10 +128,10 @@ After handling player action in main loop of the game, iterate through `objects`
 func loopOver() {  
 (...)  
         playerAction = hadnleKeys(key)  
-        if playerAction == "exit" {  
+        if playerAction == exit {  
             break  
         }  
-        if gameState == "playing" && playerAction != "didnt-take-turn" {  
+        if gameState == playing && playerAction != didntTakeTurn {  
             for i := 0; i < len(objects); i++ {  
                 n := objects[i]  
                 if n != player {  
