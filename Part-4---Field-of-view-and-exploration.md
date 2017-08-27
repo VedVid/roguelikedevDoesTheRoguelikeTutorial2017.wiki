@@ -97,7 +97,6 @@ func isInFOV(sx, sy, tx, ty int) bool {
         rayY := cosBase[i]  
         x := float64(sx)  
         y := float64(sy)  
-          
         for j := 0; j < fovLength; j++ {  
             x -= rayX  
             y -= rayY  
@@ -121,6 +120,8 @@ Whole function should looks like this:
 ```go  
 func renderAll() {  
     /*Function renderAll handles display;  
+    clears all layers of blt console, initializes raycasting,  
+    and sets current layer to the bottom one;
     draws floors and walls with regard to board[x][y] *Tile, then  
     use (obj *Object draw() method with lists of game objects*/  
     blt.Clear()
