@@ -22,9 +22,9 @@ func placeObjects(room *Rect) {
         x := randIntRange(room.x+1, room.x+room.w)  
         y := randIntRange(room.y+1, room.y+room.h)  
         if rand.Intn(100+1) <= 80 {  
-            monster = &Object{0, x, y, "o", "dark green"}  
+            monster = &Object{1, x, y, "o", "dark green"}  
         } else {  
-            monster = &Object{0, x, y, "T", "darker green"}  
+            monster = &Object{1, x, y, "T", "darker green"}  
         }  
         objects = append(objects, monster)  
     }  
