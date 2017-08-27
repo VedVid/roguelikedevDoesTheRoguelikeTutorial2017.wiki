@@ -14,6 +14,8 @@ As you see, we will use floats for casting rays, and it will be necessary to con
 
 ```go  
 func round64(value, rounding float64, places int) float64 {  
+    /* Function round64 rounds float64 values (value) to specified
+       number of digits (places) using given point-of-rounding-up (rounding).*/
     pow := math.Pow(10, float64(places))  
     digit := pow * value  
     _, div := math.Modf(digit)  
@@ -40,6 +42,8 @@ To make calling rounding easier, we can write simple `round64ToInt` function
 
 ```go  
 func round64ToInt(value float64) int {  
+    /* Function round64ToInt gets float64 value, uses round64 function,
+       then returns new value converted to integer.*/
     a := round64(value, 0.5, 0)  
     return int(a)  
 ```
@@ -52,11 +56,11 @@ Now we can write two main functions: `castRays` for, well, casting rays and mark
 
 ```go  
 func castRays() {  
-    /*func castRays is simple raycasting function for turning tiles to explored;  
-    it cast (fovRays / fovStep) rays (bigger fovStep means faster but  
-    more error-prone raycasting) from player to coordinates in fovLength range;  
-    source of algorithm:  
-    http://www.roguebasin.com/index.php?title=Raycasting_in_python [20170712]*/  
+    /* Function castRays is simple raycasting function for turning tiles to explored.
+       It casts (fovRays / fovStep) rays (bigger fovStep means faster but
+       more error-prone raycasting) from player to coordinates in fovLength range.
+       Source of algorithm:
+       http://www.roguebasin.com/index.php?title=Raycasting_in_python [20170712]*/ 
     for i := 0; i < fovRays; i += fovStep {  
         rayX := sinBase[i]  
         rayY := cosBase[i]  
@@ -83,12 +87,12 @@ func castRays() {
 
 ```go  
 func isInFOV(sx, sy, tx, ty int) bool {  
-    /*checks if target (tx, ty) is in fov of source (sx, sy);  
-    returns true if tx, ty == sx, sy; otherwise, it casts (fovRays / fovStep)  
-    rays (bigger fovStep means faster but more error-prone algorithm)  
-    from source to tiles in fovLength range; stops if cell is blocked;  
-    source of algorithm:  
-    http://www.roguebasin.com/index.php?title=Raycasting_in_python [20170712]*/  
+    /* Function isInFOV checks if target (tx, ty) is in fov of source (sx, sy).
+       Returns true if tx, ty == sx, sy; otherwise, it casts (fovRays / fovStep)
+       rays (bigger fovStep means faster but more error-prone algorithm)
+       from source to tiles in fovLength range; stops if cell is blocked.
+       Source of algorithm:
+       http://www.roguebasin.com/index.php?title=Raycasting_in_python [20170712].*/
     if sx == tx && sy == ty {  
         return true  
     }  
@@ -119,11 +123,11 @@ Whole function should looks like this:
 
 ```go  
 func renderAll() {  
-    /*Function renderAll handles display;  
-    clears all layers of blt console, initializes raycasting,  
-    and sets current layer to the bottom one;
-    draws floors and walls with regard to board[x][y] *Tile, then  
-    use (obj *Object draw() method with lists of game objects*/  
+    /* Function renderAll handles display.
+       Clears all layers of blt console, initializes raycasting,
+       and sets current layer to the bottom one;
+       draws floors and walls with regard to board[x][y] *Tile, then
+       use (obj *Object) draw() method with list of game objects.*/  
     blt.Clear()
     castRays()  
     blt.Layer(0)
@@ -163,4 +167,4 @@ Simple raycasting is fast enough to not bother with fovRecompute global variable
 [Code for part 3 - Field-of-view and exploration](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/04/main.go)  
 
 
-TODO: check grammar; update comments.
+TODO: check grammar.
