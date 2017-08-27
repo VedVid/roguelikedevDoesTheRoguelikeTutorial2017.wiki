@@ -164,7 +164,7 @@ func renderAll() {
 
 Simple raycasting is fast enough to not bother with fovRecompute global variable that original tutorial uses.
 
-[Code for part 3 - Field-of-view and exploration](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/04/main.go)  
+[Code for part 4 - Field-of-view and exploration](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/04/main.go)  
 
 
 TODO: check grammar.
