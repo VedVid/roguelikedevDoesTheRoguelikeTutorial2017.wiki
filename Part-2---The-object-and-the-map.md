@@ -163,6 +163,7 @@ func renderAll() {
     /*Function renderAll handles display;  
     draws floors and walls with regard to board[x][y] *Tile, then  
     use (obj *Object) draw() method with list of game objects*/   
+    blt.Layer(0)
     for y := 0; y < mapSizeY; y++ {  
         for x:= 0; x < mapSizeX; x++ {    
             if board[x][y].blocked == true {  
@@ -180,7 +181,7 @@ func renderAll() {
 }
 ```
 
-As explained in the comment, `renderAll` starts by iterating through the whole map, then checks if specific tile is blocked or not. Blocked tiles are drawn as # (walls) and not blocked as . (floor). 
+As explained in the comment, `renderAll` starts by iterating through the whole map, then checks if specific tile is blocked or not. Tiles are drawn on bottom layer of grid: blocked as # (walls) and not blocked as . (floor). 
 After that, our old drawing code from the main loop is included. Then we need to replace old drawing by renderAll.
 
 Personally, I don't like how original tutorial's `renderAll` works, especially these hardcoded hashes and dots, so probably I'll change it in future by drawing `Tile.char` - but not now, due to sameness principle of my write-ups.
