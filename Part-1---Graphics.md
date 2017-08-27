@@ -28,8 +28,8 @@ Handling player's controls is pretty easy:
 
 ```go
 func handleKeys(key int) {
-    /*Function handleKeys allows to control player character  
-    by reading input from main loop*/  
+    /* Function handleKeys allows to control player character
+       by reading input from main loop.*/
     if key == blt.TK_UP {
         playerY--  
     } else if key == blt.TK_DOWN {  
@@ -49,8 +49,8 @@ In Python, changing coordinates looks like `playerx += 1` but Go supports short 
 
 ```go
 func printPlayer() {
-    /*Function printPlayer clears old player position  
-    then prints player symbol on new coords*/  
+    /* Function printPlayer clears old player position  
+       then prints player symbol on new coords*/  
     blt.Layer(0)  
     blt.ClearArea(0, 0, windowSizeX, windowSizeY)  
     blt.Print(playerX, playerY, "@")  
@@ -65,7 +65,7 @@ Put `printPlayer` into main loop:
 
 ```go
 func loopOver() {
-    /*Function loopOver is main loop of the game*/
+    /* Function loopOver is main loop of the game*/
     printPlayer()
     for {
         blt.Refresh()  
