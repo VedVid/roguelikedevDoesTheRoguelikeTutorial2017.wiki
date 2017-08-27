@@ -161,6 +161,7 @@ Now we need to draw Tiles on the screen. Number of things to draw will increment
 ```go
 func renderAll() {  
     /*Function renderAll handles display;  
+    clears all layers of blt console and sets current layer to the bottom one;
     draws floors and walls with regard to board[x][y] *Tile, then  
     use (obj *Object) draw() method with list of game objects*/   
     blt.Clear()
