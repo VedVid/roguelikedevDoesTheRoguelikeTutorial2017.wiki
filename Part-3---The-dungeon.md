@@ -224,3 +224,5 @@ a, b := returnMultiple()
 onlyString, _ := returnMultiple()  
 _, onlyInt := returnMultiple()  
 ```
+
+[Code for part 3 - dungeon generator](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/03b/main.go)
