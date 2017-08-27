@@ -17,10 +17,10 @@ Now we can specify room data: its size and place on map by using `x` and `y` as 
 
 ```go  
 func createRoom(room Rect) {  
-    /*Function createRoom uses Rect struct for  
-    marking specific area as passable;  
-    takes initial [x][y]cell, width and height of room,  
-    then iterates through map*/  
+    /* Function createRoom uses Rect struct for
+       marking specific area as passable;
+       takes initial [x][y]cell and width, height of room,
+       then iterates through map.*/
     for x := room.x + 1; x < room.x+room.w; x++ {  
         for y := room.y + 1; y < room.y+room.h; y++ {  
             board[x][y].blocked = false  
@@ -34,7 +34,7 @@ Creating rooms is not enough to make proper dungeon generator - at least in our 
 
 ```go  
 func min(a, b int) int {  
-    /*Function min returns smaller of two integers*/  
+    /* Function min returns smaller of two integers.*/  
     if a < b {  
         return a  
     }  
@@ -42,7 +42,7 @@ func min(a, b int) int {
 }  
   
 func max(a, b int) int {  
-    /*Function max returns bigger of two integers*/  
+    /* Function max returns bigger of two integers.*/  
     if a > b {  
         return a  
     }  
@@ -54,8 +54,8 @@ Now, we can start to work on tunneling:
 
 ```go  
 func horizontalTunnel(x1, x2, y int) {  
-    /*Function horizontalTunnel carves passable area  
-    from x1 to x2 on y row*/  
+    /* Function horizontalTunnel carves passable area  
+       from x1 to x2 on y row.*/  
     for x := min(x1, x2); x < max(x1, x2)+1; x++ {  
         board[x][y].blocked = false  
         board[x][y].blocksSight = false  
@@ -63,8 +63,8 @@ func horizontalTunnel(x1, x2, y int) {
 }  
     
 func verticalTunnel(y1, y2, x int) {  
-    /*Function verticalTunnel carves passable area  
-    from y1 to y2 on x column*/  
+    /* Function verticalTunnel carves passable area  
+       from y1 to y2 on x column.*/  
     for y := min(y1, y2); y < max(y1, y2)+1; y++ {  
         board[x][y].blocked = false  
         board[x][y].blocksSight = false  
@@ -76,8 +76,9 @@ For testing our new functions, we need to modify `makeMap` function. All map cel
 
 ```go  
 func makeMap() {  
-    /*Function makeMap creates dungeon by  
-    creating empty 2d array then filling it by Tiles*/  
+    /* Function makeMap creates dungeon map by
+       creating empty 2d array then filling it by Tiles.
+       Rooms, corridors and objects are placed manually.*/ 
     newMap := make([][]*Tile, mapSizeX)  
     for i := range newMap {  
         newMap[i] = make([]*Tile, mapSizeY)  
@@ -108,16 +109,16 @@ At start, we need to write two auxiliary methods: `center` for getting coordinat
 
 ```go  
 func (room *Rect) center() (cx, cy int) {  
-    /*center is method that gets center cell of room*/  
+    /* center is method that gets center cell of room.*/ 
     centerX := (room.x + (room.x + room.h)) / 2  
     centerY := (room.y + (room.y + room.w)) / 2  
     return centerX, centerY  
 }  
   
 func (room *Rect) intersect(other *Rect) bool {  
-    /*intersect is method that checks by coordinates comparison  
-    if rooms (room and other) are not overlapping;  
-    returns true or false*/  
+    /* intersect is method that checks by coordinates comparison
+       if rooms (room and other) are not overlapping;
+       returns true or false.*/  
     cond1 := (room.x <= other.x+other.w)  
     cond2 := (room.x+room.w >= other.x)  
     cond3 := (room.y <= other.y+other.h)  
@@ -140,10 +141,10 @@ Finally, we can start to code map generator. At start, remove old, useless code 
 
 ```go  
 func makeMap() {  
-    /*Function makeMap creates dungeon map by:  
-    - creating empty 2d array then filling it by Tiles;  
-    - creating new room that doesn't overlap other rooms;  
-    - connects rooms using tunnels*/
+    /* Function makeMap creates dungeon map by:
+       - creating empty 2d array then filling it by Tiles;
+       - creating new room that doesn't overlap other rooms;
+       - connects rooms using tunnels.*/
     var rooms []*Rect  
     newMap := make([][]*Tile, mapSizeX)  
     for i := range newMap {  
@@ -198,8 +199,8 @@ But it looks a bit messy, so you can write helper function `randIntRange`:
 
 ```go  
 func randIntRange(a, b int) int {  
-    /*Function randIntRange returns random integer withing specified range;
-    uses rand.Intn(n) from standard library that returns [0, n)*/  
+    /* Function randIntRange returns random integer withing specified range;
+       uses rand.Intn(n) from standard library that returns [0, n).*/ 
     return rand.Intn(b-a) + a  
 }  
 ```
