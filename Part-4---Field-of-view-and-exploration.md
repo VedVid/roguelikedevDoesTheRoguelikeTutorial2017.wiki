@@ -123,6 +123,7 @@ func renderAll() {
     /*Function renderAll handles display;  
     draws floors and walls with regard to board[x][y] *Tile, then  
     use (obj *Object draw() method with lists of game objects*/  
+    blt.Clear()
     castRays()  
     blt.Layer(0)
     for y := 0; y < mapSizeY; y++ {  
