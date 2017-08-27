@@ -11,11 +11,11 @@ We want to place monsters withing room borders (i.e. `*Rect`) at first. To do so
 maxMonsters = 3  
 (...)  
 func placeObjects(room *Rect) {  
-    /*Function placeObjects places monsters within room borders;  
-    it gets random number of monsters to place, then for every monster:  
-    - draws x, y coordinates  
-    - decides type of monster  
-    - adds monster to objects slice*/
+    /* Function placeObjects places monsters within room borders;
+       it gets random number of monsters to place, then for every monster:
+       - draws x, y coordinates;
+       - decides type of monster;
+       - adds monster to objects slice.*/
     numMonsters := rand.Intn(maxMonsters + 1)  
     var monster *Object  
     for i := 0; i < numMonsters; i++ {  
@@ -45,12 +45,12 @@ Next we need to write testing function for blocked tiles. It will make working w
 
 ```go  
 func isBlocked(x, y int) bool {  
-    /*Function isBlocked checks if map cell is blocked by wall or object;  
-    returns true if cell's blocked field is set to true;  
-    iterates through objects slice and  
-    returns true if object's blocks field is set to true and its coordinates  
-    matches function arguments;  
-    otherwise, returs false*/  
+    /* Function isBlocked checks if map cell is blocked by wall or object.
+       Returns true if cell's blocked field is set to true;
+       iterates through objects slice and
+       returns true if object's blocks field is set to true and its coordinates
+       matches function arguments;
+       otherwise, returns false.*/
     if board[x][y].blocked == true {  
         return true  
     }  
@@ -92,8 +92,9 @@ didntTakeTurn = "didnt-take-turn"
 (...)  
   
 func handleKeys(key int) string {  
-    /*Function handleKeys allows to control player character  
-    by reading input from main loop*/  
+    /* Function handleKeys allows to control player character
+       by reading input from main loop. If testing keys fail,
+       returns didntTakeTurn; else moves player.*/ 
     if key == blt.TK_CLOSE || key == blt.TK_ESCAPE {  
         return exit  
     }  
@@ -150,10 +151,10 @@ We won't call `player.move` directly inside `handleKeys` anymore. Instead, we ar
 
 ```go  
 func playerMoveOrAttack(dx, dy int) {  
-    /*Function playerMoveOrAttack checks cell that  
-    player intend to cross for presence of monsters;  
-    if monster is present, prints debug message;  
-    else moves player*/  
+    /* Function playerMoveOrAttack checks cell that
+       player intend to cross for presence of monsters;
+       if monster is present, prints debug message;
+       else moves player.*/ 
     x := player.x + dx  
     y := player.y + dy  
     var target *Object  
