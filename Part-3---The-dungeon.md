@@ -213,7 +213,7 @@ At the end of loop, our new valid room is added to the rooms slice, and the numb
 
 ### Double returns  
 `second draft`  
-Roguebasin tutorial use tuples for `newXY` and `prevXY`. Method `center` needs to provide two values, but in most languages, including python, it is not possible to return more than one value; as `workaround` we could put some values into data structure - list, tuple, set, etc. Go let us to use double returns, without type restrictions. You will need to assign two variables to call such a function properly, but as usual you can skip unwanted variable declaration by `_`. 
+Roguebasin tutorial use tuples for `newXY` and `prevXY`. Method `center` needs to provide two values, but in most languages, including python, it is not possible to return more than one value; as *workaround* we could put some values into data structure - list, tuple, set, etc. Go let us to use double returns, without type restrictions. You will need to assign two variables to call such a function properly, but as usual you can skip unwanted variable declaration by `_`. 
 
 ```go  
 func returnMultiple() (string, int) {  
