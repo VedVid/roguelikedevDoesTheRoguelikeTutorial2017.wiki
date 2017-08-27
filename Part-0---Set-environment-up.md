@@ -60,14 +60,15 @@ func loopOver() {
 }
 
 func main() {
-    /*Main starts main loop and closes terminal if loop breaks*/
+    /* Function main initializes main loop;
+       when loop breaks, closes blt console.*/
     loopOver()
     blt.Close()
 }
 
 func init() {
-    /*It's app initialization.
-    Starts by setting blt console properties*/
+    /* Function init is app initialization.
+       Sets BearLibTerminal console properties.*/
     blt.Open() //open blt console
     //convert given ints into strings for blt
     sizeX, sizeY := strconv.Itoa(windowSizeX), strconv.Itoa(windowSizeY)
@@ -96,7 +97,7 @@ After the `init` function, `main` starts automatically. For now, it just starts 
 
 ```go
 func loopOver() {
-    /*Function loopOver is main loop of the game.*/
+    /* Function loopOver is main loop of the game.*/
     blt.Print(4, 7, "Hello, r/roguelikedev!")
     for {
         blt.Refresh()
