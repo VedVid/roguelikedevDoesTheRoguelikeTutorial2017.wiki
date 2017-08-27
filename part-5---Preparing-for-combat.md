@@ -33,6 +33,8 @@ func placeObjects(room *Rect) {
 
 Function `placeObjects` draws random number of monsters, in range 0 to 3, then creates objects: draws random x, y coordinates within room, then creates monster by calling creating new `&Object`; for now, it could be orc or troll. At the end, it adds new creature to slice of objects.
 
+At the end, we need to change layer of player from 1 to 2 - for now it's only about safety, but we need to make it sure that player would be drawn above monsters, not under.
+
 [Code for Part 5 - populating the dungeon](https://github.com/VedVid/roguelikedev-does-the-complete-roguelike-tutorial/blob/master/tutorial/05a/main.go)
 
 ## Blocking objects  
