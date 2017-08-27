@@ -20,25 +20,26 @@ Layers stand for default layer of object, x and y for coordinates, char for icon
 
 It was easy, now it's time for write methods to handle that struct. Methods are functions with *receiver* where receiver is struct type. They looks like `func (receiverName receiverType) functionName()`
 
-```go
-func (obj *Object) move(dx, dy int) {  
-    /*move is method for handling objects movement;  
-    it receives pointer to object, and adds arguments to object values*/  
-    obj.x += dx  
-    obj.y += dy  
-}  
-    
+```go  
 func (obj *Object) draw() {  
-    /*draw is method that draws Objects in position on specified layer*/  
+    /* draw is method that prints Objects
+       on specified positions on specified layer.*/ 
     blt.Layer(layer)  
     ch := "[color=" + obj.color + "]" + obj.char  
     blt.Print(obj.x, obj.y, ch)  
 }  
     
 func (obj *Object) clear() {  
-    /*clear is method that clears area starting from coords on specific layer*/  
+    /* clear is method that clears area starting from coords on specific layer.*/ 
     blt.Layer(layer)  
-   blt.ClearArea(x, y, w, h)
+   blt.ClearArea(x, y, w, h)  
+    
+func (obj *Object) move(dx, dy int) {  
+    /* move is method for handling objects movement;
+       it receives pointer to object, and adds arguments to object values.*/
+    obj.x += dx  
+    obj.y += dy  
+}  
 ```
 
 We are defining type of struct we are going to use with specific method, then we can change its properties by calling receiver name.  
@@ -46,8 +47,8 @@ These methods can be called alongside existing strings. For example, `player.mo
 
 ```go
 func handleKeys(key int) {
-    /*Function handleKeys allows to control player character  
-    by reading input from main loop*/  
+    /* Function handleKeys allows to control player character  
+       by reading input from main loop.*/  
     if key == blt.TK_UP {  
         player.move(0, -1)  
     } else if key == blt.TK_DOWN {  
@@ -66,7 +67,7 @@ Then we need to update our main loop. Variables `playerX`, `playerY` and func
 
 ```go
 func loopOver() {  
-    /*Function loopOver is main loop of the game*/  
+    /* Function loopOver is main loop of the game.*/  
     for {  
         blt.Refresh()  
         key := blt.Read()  
@@ -132,8 +133,8 @@ Map generation will be done in one function, called `makeMap`. We'll store that 
 
 ```go
 func makeMap() {  
-    /*Function makeMap creates dungeon map by  
-    creating empty 2d array then filling it by Tiles*/  
+	/* Function makeMap creates dungeon map by
+	   creating empty 2d array then filling it by Tiles.*/
     newMap := make([][]*Tile, mapSizeX)  
     for i := range newMap {  
         newMap[i] = make([]*Tile, mapSizeY)  
@@ -160,10 +161,10 @@ Now we need to draw Tiles on the screen. Number of things to draw will increment
 
 ```go
 func renderAll() {  
-    /*Function renderAll handles display;  
-    clears all layers of blt console and sets current layer to the bottom one;
-    draws floors and walls with regard to board[x][y] *Tile, then  
-    use (obj *Object) draw() method with list of game objects*/   
+    /* Function renderAll handles display;
+       clears all layers of blt console and sets current layer to the bottom one;
+       draws floors and walls with regard to board[x][y] *Tile, then
+       use (obj *Object) draw() method with list of game objects.*/  
     blt.Clear()
     blt.Layer(0)
     for y := 0; y < mapSizeY; y++ {  
@@ -192,9 +193,9 @@ Next we need to tweak `move` method because player should not be able to walk 
 
 ```go
 func (obj *Object) move(dx, dy int) {  
-    /* move is method for handling objects movement;  
-    it receives pointer to object, then checks cell for blocked field,  
-    and adds arguments to object values if tile is passable*/  
+    /* move is method for handling objects movement.  
+       It receives pointer to object, then checks cell for blocked field,  
+       and adds arguments to object values if tile is passable.*/  
     if board[obj.x+dx][obj.y+dy].blocked == false {  
         obj.x += dx  
         obj.y += dy  
