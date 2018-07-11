@@ -171,6 +171,7 @@ func playerMoveOrAttack(dx, dy int) {
         fmt.Println("The", target.name, "laughts at your puny efforts to attack him!")  
     }  
 }  
+```
 
 As usual, code is a bit verbose, but really easy to understand: game checks if map cell that player intend to cross is occupied by monster; if is - print debug message; if isn't - moves player into that tile.
 
