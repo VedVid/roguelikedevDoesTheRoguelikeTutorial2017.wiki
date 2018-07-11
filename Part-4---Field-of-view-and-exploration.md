@@ -107,6 +107,7 @@ func isInFOV(sx, sy, tx, ty int) bool {
             if x < 0 || y < 0 || x > windowSizeX-1 || y > windowSizeY-1 {  
                 break  
             }  
+            bx, by := round64ToInt(x), round64ToInt(y)  
             if bx == tx && by == ty {  
                 return true  
             }  
